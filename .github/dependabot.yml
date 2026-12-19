@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+  - package-ecosystem: "cargo"
+    directory: "/wasm-pack"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
+  - package-ecosystem: "cargo"
+    directory: "/@napi/benchmark"
+    schedule:
+      interval: "weekly"
+    labels:
+      - "dependencies"
