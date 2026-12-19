@@ -28,7 +28,7 @@
     "fast-jwt": "^6.0.2",
     "fast-uri": "^3.0.6",
     "vitest": "^3.2.4",
-    "wasm-pack": "^0.13.1"
+    "wasm-pack": "^0.15.1"
   },
   "packageManager": "yarn@3.5.1"
 }
