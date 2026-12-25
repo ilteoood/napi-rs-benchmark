@@ -26,8 +26,9 @@
     "@node-rs/jsonwebtoken": "^0.5.9",
     "es-main": "^1.3.0",
     "fast-jwt": "^6.0.2",
-    "fast-uri": "^3.0.6",
-    "vitest": "^3.2.4",
+    "fast-uri": "^4.2.4",
+    "vite": "^6.4.0",
+    "vitest": "^5.1.2",
     "wasm-pack": "^0.15.1"
   },
   "packageManager": "yarn@3.5.1"
