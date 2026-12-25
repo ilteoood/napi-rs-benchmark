@@ -1,4 +1,4 @@
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 
 import { fibonacci } from '../@napi/benchmark/index.js';
 import * as wasm from '../wasm-pack/pkg/wasm_pack.js';
@@ -13,20 +13,22 @@ const NUMBERS = Array.from({ length: 20 }, (_, i) => i + 1);
 
 for (const number of NUMBERS) {
   describe(`fibonacci benchmark ${number}`, () => {
-    let rustResult, jsResult, wasmResult;
+    test(`fibonacci ${number}`, async ({ bench }) => {
+      let rustResult, jsResult, wasmResult;
 
-    bench('NAPI fibonacci', async () => {
-      rustResult = fibonacci(number);
+      await bench.compare(
+        bench('NAPI fibonacci', () => {
+          rustResult = fibonacci(number);
+        }),
+        bench('JS fibonacci', () => {
+          jsResult = jsFibonacci(number);
+        }),
+        bench('WASM fibonacci', () => {
+          wasmResult = wasm.fibonacci(number);
+        }),
+      );
+
+      resultComparator(rustResult, jsResult, wasmResult);
     });
-
-    bench('JS fibonacci', async () => {
-      jsResult = jsFibonacci(number);
-    });
-
-    bench('WASM fibonacci', async () => {
-      wasmResult = wasm.fibonacci(number);
-    });
-
-    resultComparator(rustResult, jsResult, wasmResult);
   });
 }
